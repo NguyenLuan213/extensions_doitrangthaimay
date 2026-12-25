@@ -1,0 +1,7 @@
+*.pem
+*.key
+*secret*
+*key_for_user*
+.DS_Store
+Thumbs.db
+node_modules/
