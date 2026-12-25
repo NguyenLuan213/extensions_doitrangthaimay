@@ -18,7 +18,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
      KÝ XÁC THỰC bằng `HMAC-SHA256` từ chính khóa bí mật riêng của bạn (nếu bị chỉnh sửa trái phép
      hoặc sai chữ ký HMAC, tiện ích lập tức từ chối và giữ nguyên bản an toàn hiện tại).
    - Tiện ích tự động kiểm tra & nạp nóng bản mới mỗi 3 phút (và ngay khi mở popup) hoặc bất cứ lúc nào
-     bạn bấm nút "🔄 Cập nhật Git" trên thanh "Git Auto: v2.0.0" trong popup.
+     bạn bấm nút "🔄 Cập nhật" trên thanh "Git Auto: v2.0.0" trong popup.
    - CẤU HÌNH QUYỀN TRUY CẬP KHO GITHUB:
      + Cách 1 (Khuyên dùng, tiện nhất): Chuyển kho GitHub sang chế độ **Public** (toàn bộ mã & gói OTA
        đều đã được mã hóa/làm rối, KHÔNG chứa khóa bí mật bản rõ). Tiện ích tự tải bản mới không cần token.
@@ -83,6 +83,6 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
    - Gạt công tắc ON / OFF, chỉnh chu kỳ lặp (mặc định 2 phút), bật/tắt & chỉnh khoảng giây Quy tắc 1 (1-120s),
      Quy tắc 2 (180-300s), Phạm vi ngày (Hôm nay + Hôm qua, 3/7/14/30 ngày, hoặc Quét sâu 250 trang gần nhất).
    - Dùng trực tiếp các nút "⚡ CHẠY THỦ CÔNG NGAY (Tất cả 84 máy)", "⚡ Chạy máy đang mở", "🔍 Quét thử (0 lưu)",
-     "⏹ DỪNG CHẠY NGAY", hoặc "🔄 Cập nhật Git" bất kỳ lúc nào, và theo dõi trực tiếp tại khung "Nhật ký chạy trực tiếp".
+     "⏹ DỪNG CHẠY NGAY", hoặc "🔄 Cập nhật" bất kỳ lúc nào, và theo dõi trực tiếp tại khung "Nhật ký chạy trực tiếp".
    - Khi cần khóa bảo vệ lại (ngăn người khác bật/chạy tiện ích), bấm nút "🔒 Khóa lại":
      tiện ích lập tức xóa khóa giải mã khỏi bộ nhớ, dừng mọi vòng lặp và chuyển về màn hình khóa "LOCK".
