@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "locked": false,
+  "message": "⛔ Tiện ích đã bị Quản trị viên tạm khóa từ xa.",
+  "sessionEpoch": 1,
+  "expiresAt": "",
+  "blockedDevices": [],
+  "allowedDevices": [],
+  "maxOfflineHours": 24
+}

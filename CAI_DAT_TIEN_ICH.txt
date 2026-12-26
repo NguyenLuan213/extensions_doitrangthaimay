@@ -1,7 +1,7 @@
-HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-extension" (v2.1.0)
-=============================================================================
+HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "Luân-chrome-extension" (v2.2.0)
+=========================================================================================
 
-1. CÀI ĐẶT ĐÚNG 1 LẦN DUY NHẤT (v2.1.0 — TỰ ĐỘNG CẬP NHẬT TỪ GIT / GIT AUTO-OTA):
+1. CÀI ĐẶT ĐÚNG 1 LẦN DUY NHẤT (v2.2.0 — GIT AUTO-OTA + KHÓA TỪ XA QUA GITHUB):
    - Chép/giải nén thư mục "Luân-chrome-extension" (từ file Luân-chrome-extension.zip)
      vào máy tính mở trang http://192.168.180.6/pad (hoặc bất kỳ đường dẫn nào của http://192.168.180.6/*).
    - Mở Chrome -> gõ "chrome://extensions" -> Enter.
@@ -9,10 +9,25 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
    - Nếu cài lần đầu: bấm "Tải tiện ích đã giải nén" (Load unpacked) -> chọn thư mục "Luân-chrome-extension".
    - Nếu đã cài bản cũ: ghi đè thư mục rồi bấm nút xoay tròn "↻" (Tải lại / Reload) trên thẻ tiện ích.
    - Từ phiên bản v2.0.0 trở đi: bạn CHỈ CẦN CÀI ĐÚNG 1 LẦN DUY NHẤT vào Chrome!
-     + KHÔNG cần cài thêm file .bat hay phần mềm chạy ngầm Windows.
+     + KHÔNG cần cài thêm file .bat hay phần mềm chạy ngầm Windows trên máy công nhân.
      + KHÔNG cần tải lại file .zip hay giải nén lại mỗi khi có phiên bản engine mới.
 
-2. CẢI TIẾN NỔI BẬT Ở PHIÊN BẢN v2.1.0 (XÓA SẠCH DÒNG BỊ SÓT):
+2. KHÓA / MỞ KHÓA TỪ XA QUA GITHUB (MỚI Ở v2.2.0 — ĐIỀU KHIỂN TỪ ĐIỆN THOẠI HOẶC MÁY QUẢN TRỊ):
+   - Tiện ích tự động kiểm tra file `remote_control.json` trên kho GitHub
+     `https://github.com/NguyenLuan213/extensions_doitrangthaimay` mỗi **1 phút** (và mỗi khi bấm mở khóa / chạy):
+     + **Khóa toàn bộ ngay lập tức**: sửa `"locked": true` (và tùy chỉnh `"message"` lý do hiển thị) -> mọi máy đang chạy
+       lập tức dừng, xóa phiên đăng nhập khỏi bộ nhớ, hiện nhãn đỏ `LOCK` và chặn nhập lại mã khóa cho đến khi mở lại.
+     + **Đá phiên (bắt nhập lại mã khóa)**: tăng `"sessionEpoch"` (ví dụ `1 -> 2`) trong khi giữ `"locked": false`.
+     + **Đặt ngày hết hạn tự động**: điền `"expiresAt"` theo chuẩn ISO (ví dụ `"2026-12-31T23:59:59+07:00"`), để `""` nếu không giới hạn.
+     + **Khóa riêng từng máy tính**: xem dòng `Mã máy: MES-XXXXXXXX` trên popup máy đó và thêm vào `"blockedDevices": ["MES-XXXXXXXX"]`
+       (hoặc dùng `"allowedDevices"` để chỉ cho phép danh sách máy được duyệt).
+     + **Chống rút dây mạng vượt khóa (`maxOfflineHours: 24`)**: rút mạng KHÔNG bao giờ mở được khóa đang bật,
+       và nếu mất kết nối kiểm tra quyền quá 24 giờ sẽ tự động khóa an toàn cho đến khi có mạng trở lại.
+   - **2 cách thao tác cho Quản trị viên**:
+     + Cách A (Trên điện thoại / trình duyệt bất kỳ): Mở trực tiếp `remote_control.json` trên GitHub -> bấm biểu tượng bút chì (Edit) -> Commit changes.
+     + Cách B (1-click trên máy tính Quản trị viên): Chạy file `KHOA_TU_XA.bat` (nằm ở thư mục gốc `moimoi\`, KHÔNG chép cho máy khác) để mở menu Khóa / Mở khóa / Đá phiên / Khóa theo Mã máy / Hẹn ngày hết hạn và tự động `git push`.
+
+3. CẢI TIẾN NỔI BẬT Ở PHIÊN BẢN v2.1.0 – v2.2.0 (XÓA SẠCH DÒNG BỊ SÓT):
    - Khép kín hoàn toàn khoảng trống thời lượng 2 phút lẻ & 5 phút lẻ (không còn sót dòng):
      + Quy tắc 1 (Q1): mặc định `1–179 giây` (0p01s – 2p59s, dưới 3 phút) -> tự động chuyển sang "停機 dừng máy".
      + Quy tắc 2 (Q2): mặc định `180–359 giây` (3p00s – 5p59s) -> tự động chuyển sang "調機 chỉnh máy".
@@ -24,27 +39,27 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
        ghi vào sổ cái bảo vệ và KHÔNG gửi trùng POST; nếu công nhân vừa sửa tay đồng thời thì dừng an toàn không ghi đè.
    - Cập nhật bảng iView mượt tại chỗ (`dataList.splice`): đổi trạng thái ngay trên dòng đang hiển thị mà không làm nhảy trang.
 
-3. CƠ CHẾ TỰ ĐỘNG CẬP NHẬT BẢO MẬT TỪ GITHUB (GIT AUTO-OTA):
+4. CƠ CHẾ TỰ ĐỘNG CẬP NHẬT BẢO MẬT TỪ GITHUB (GIT AUTO-OTA):
    - Kho GitHub đồng bộ: https://github.com/NguyenLuan213/extensions_doitrangthaimay (nhánh main).
    - Mỗi bản cập nhật được đóng gói trong file `ota_bundle.json`, MÃ HÓA bằng `SHA256-CTR` và
      KÝ XÁC THỰC bằng `HMAC-SHA256` từ chính khóa bí mật riêng của bạn (nếu bị chỉnh sửa trái phép
      hoặc sai chữ ký HMAC, tiện ích lập tức từ chối và giữ nguyên bản an toàn hiện tại).
    - Tiện ích tự động kiểm tra & nạp nóng bản mới mỗi 3 phút (và ngay khi mở popup) hoặc bất cứ lúc nào
-     bạn bấm nút "🔄 Cập nhật" trên thanh "Git Auto: v2.1.0" trong popup.
+     bạn bấm nút "🔄 Cập nhật" trên thanh "Git Auto: v2.2.0" trong popup.
    - CẤU HÌNH QUYỀN TRUY CẬP KHO GITHUB:
      + Cách 1 (Khuyên dùng, tiện nhất): Chuyển kho GitHub sang chế độ **Public** (toàn bộ mã & gói OTA
        đều đã được mã hóa/làm rối, KHÔNG chứa khóa bí mật bản rõ). Tiện ích tự tải bản mới không cần token.
      + Cách 2 (Nếu muốn giữ kho **Private**): Tạo 1 Fine-grained Read-Only Personal Access Token
        (chỉ cấp quyền Contents: Read-only cho kho này), bấm nút "🔑 Token" trên popup, dán token và bấm "Lưu".
 
-4. CÁC TÍNH NĂNG NỔI BẬT KHÁC:
+5. CÁC TÍNH NĂNG NỔI BẬT KHÁC:
    - Hỗ trợ rộng mọi đường dẫn trên máy chủ MES (`http://192.168.180.6/*` — bao gồm `/pad`, `/Pad`, `/`, iframe cùng nguồn),
      kết hợp cơ chế kép Vue + HTTP dự phòng cùng phiên đăng nhập nên KHÔNG bao giờ bị kẹt ở trạng thái
      "đang chờ trang MES đăng nhập/sẵn sàng...".
    - Tự động phục hồi cầu nối trang MES (tự nạp lại engine MAIN world nếu bị mất kết nối hoặc trên Chrome đời cũ).
    - Khung **"Nhật ký chạy trực tiếp"** (kèm mốc giờ `[HH:mm:ss]` và nút "Xóa log") ngay trên popup:
-     hiển thị tức thì từng bước bấm chạy, phiên bản engine đang chạy (`v2.1.0`), chế độ kết nối (`VUE` / `HTTP_FALLBACK`),
-     thông báo nạp nóng bản Git mới, từng máy có cập nhật mới và tiến độ quét.
+     hiển thị tức thì từng bước bấm chạy, phiên bản engine đang chạy (`v2.2.0`), chế độ kết nối (`VUE` / `HTTP_FALLBACK`),
+     thông báo nạp nóng bản Git mới, thông báo khóa từ xa, từng máy có cập nhật mới và tiến độ quét.
    - Nhóm nút ấn thủ công nổi bật ngay trên popup (hoạt động độc lập ngay cả khi công tắc tự động đang OFF):
      + "⚡ CHẠY THỦ CÔNG NGAY (Tất cả 84 máy)": quét & cập nhật ngay toàn bộ 84 máy ở tất cả các phòng.
      + "⚡ Chạy máy đang mở": cập nhật siêu nhanh dưới 1 giây riêng cho máy đang chọn trên màn hình MES.
@@ -62,7 +77,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
        không bao giờ ghi đè dòng người dùng đã sửa thủ công (kể cả khi sửa ngược về "其它").
      + Số lượng dòng đang được bảo vệ hiển thị trực tiếp trong ô trạng thái popup ("Bảo vệ: X dòng").
 
-5. CHẠY TỰ ĐỘNG TRÊN MỌI MÀN HÌNH MES & HOẠT ĐỘNG SẠCH SẼ:
+6. CHẠY TỰ ĐỘNG TRÊN MỌI MÀN HÌNH MES & HOẠT ĐỘNG SẠCH SẼ:
    - Chạy tự động trên BẤT KỲ màn hình/tab nào trong http://192.168.180.6/* (工单, 点检, 停机, v.v.),
      không bắt buộc phải mở sẵn màn hình 停机.
    - Giao diện trang web http://192.168.180.6/* hoàn toàn sạch sẽ:
@@ -71,17 +86,18 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
      (không lưu khóa bản rõ ở bất kỳ tệp nào).
    - Mọi thao tác đều thực hiện gọn gàng ngay trên popup biểu tượng ảnh đại diện ở thanh Chrome.
 
-6. MỞ KHÓA BẢO MẬT (BẮT BUỘC):
+7. MỞ KHÓA BẢO MẬT (BẮT BUỘC):
    - Khi mới cài đặt hoặc vừa khóa lại, tiện ích ở trạng thái ĐÃ KHÓA:
      biểu tượng ảnh đại diện của tiện ích trên thanh Chrome hiển thị nhãn đỏ "LOCK" và mọi tính năng tự động đều bị chặn.
    - Bấm chuột trái vào biểu tượng ảnh đại diện của tiện ích trên thanh Chrome.
    - Nhập Mã khóa bí mật (Secret Key) được cấp riêng vào ô mật khẩu.
      Vì lý do bảo mật, khi nhập chỉ hiển thị các chấm đen "••••••••" (không có nút hiện ký tự).
    - Bấm "Mở khóa ứng dụng" (hoặc nhấn Enter).
+   - Nếu Quản trị viên đang bật khóa từ xa, popup sẽ hiển thị thông báo khóa và nút "🔄 Kiểm tra lại trạng thái mở khóa".
    - Sau khi mở khóa thành công: tiện ích giữ trạng thái đã mở khóa xuyên suốt các lần bấm F5
-     và khi tắt mở lại Chrome, cho đến khi bạn chủ động bấm nút "🔒 Khóa lại".
+     và khi tắt mở lại Chrome, cho đến khi bạn bấm nút "🔒 Khóa lại" hoặc Quản trị viên khóa/đá phiên từ xa.
 
-7. HAI QUY TẮC TỰ ĐỘNG PHÂN LOẠI TỪ "其它" VỚI Ô TÍCH ĐỘC LẬP:
+8. HAI QUY TẮC TỰ ĐỘNG PHÂN LOẠI TỪ "其它" VỚI Ô TÍCH ĐỘC LẬP:
    - Quy tắc 1 (Q1): thời gian dừng từ 1 giây – 179 giây (dưới 3 phút) -> tự động chuyển sang "停機 dừng máy".
    - Quy tắc 2 (Q2): thời gian dừng từ 180 giây – 359 giây (3p00s – 5p59s) -> tự động chuyển sang "調機 chỉnh máy".
    - Cả hai quy tắc Q1 và Q2 đều có ô tích (checkbox) độc lập ngay trên popup biểu tượng ảnh đại diện ở thanh Chrome:
@@ -89,7 +105,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA & TỰ CẬP NHẬT GIT "Luân-chrome-ext
      + Bạn có thể bật/tắt riêng từng quy tắc (chỉ chạy Q1, chỉ chạy Q2, hoặc chạy cả hai cùng lúc).
    - Các dòng dừng từ 360 giây (6 phút trở lên) được giữ nguyên, không tự ý thay đổi.
 
-8. ĐIỀU KHIỂN ON/OFF, CHẠY THỦ CÔNG, QUÉT THỬ & KHÓA LẠI TRÊN POPUP THANH CHROME:
+9. ĐIỀU KHIỂN ON/OFF, CHẠY THỦ CÔNG, QUÉT THỬ & KHÓA LẠI TRÊN POPUP THANH CHROME:
    - Sau khi đã mở khóa, bấm chuột trái vào biểu tượng ảnh đại diện của tiện ích trên thanh Chrome (nhãn xanh "ON" / xám "OFF").
    - Gạt công tắc ON / OFF, chỉnh chu kỳ lặp (mặc định 2 phút), bật/tắt & chỉnh khoảng giây Quy tắc 1 (1-179s),
      Quy tắc 2 (180-359s), Phạm vi ngày (Hôm nay + Hôm qua, 3/7/14/30 ngày, hoặc Quét sâu 250 trang gần nhất).
