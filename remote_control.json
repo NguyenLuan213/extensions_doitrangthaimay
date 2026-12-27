@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "locked": true,
+  "locked": false,
   "message": "⛔ Tiện ích đã bị Quản trị viên tạm khóa từ xa.",
-  "sessionEpoch": 1,
+  "sessionEpoch": 2,
   "expiresAt": "",
   "blockedDevices": [],
   "allowedDevices": [],
