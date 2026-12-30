@@ -1,7 +1,7 @@
-HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "Luân-chrome-extension" (v2.2.0)
+HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "Luân-chrome-extension" (v2.3.0)
 =========================================================================================
 
-1. CÀI ĐẶT ĐÚNG 1 LẦN DUY NHẤT (v2.2.0 — GIT AUTO-OTA + KHÓA TỪ XA QUA GITHUB):
+1. CÀI ĐẶT ĐÚNG 1 LẦN DUY NHẤT (v2.3.0 — GIT AUTO-OTA + KHÓA TỪ XA 2 LỚP QUA GITHUB):
    - Chép/giải nén thư mục "Luân-chrome-extension" (từ file Luân-chrome-extension.zip)
      vào máy tính mở trang http://192.168.180.6/pad (hoặc bất kỳ đường dẫn nào của http://192.168.180.6/*).
    - Mở Chrome -> gõ "chrome://extensions" -> Enter.
@@ -12,9 +12,16 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "L
      + KHÔNG cần cài thêm file .bat hay phần mềm chạy ngầm Windows trên máy công nhân.
      + KHÔNG cần tải lại file .zip hay giải nén lại mỗi khi có phiên bản engine mới.
 
-2. KHÓA / MỞ KHÓA TỪ XA QUA GITHUB (MỚI Ở v2.2.0 — ĐIỀU KHIỂN TỪ ĐIỆN THOẠI HOẶC MÁY QUẢN TRỊ):
-   - Tiện ích tự động kiểm tra file `remote_control.json` trên kho GitHub
-     `https://github.com/NguyenLuan213/extensions_doitrangthaimay` mỗi **1 phút** (và mỗi khi bấm mở khóa / chạy):
+2. KHÓA / MỞ KHÓA TỪ XA 2 LỚP QUA GITHUB (NÂNG CẤP Ở v2.3.0 — KHÔNG GIỚI HẠN LƯỢT API):
+   - Cơ chế **Khóa từ xa 2 lớp (Dual-Layer Remote Lock)**:
+     + **Lớp 1 (Engine trong `ota_bundle.json`)**: Chính engine `02_auto_assign_dung_may.js` tự kiểm tra
+       `remote_control.json` từ `raw.githubusercontent.com` (không giới hạn lượt API GitHub 60 lượt/giờ) —
+       nhờ đó **ngay cả các máy đang chạy bản cũ `v2.0.0`/`v2.1.0` cũng tự nhận lệnh khóa qua OTA** trong ≤ 3 phút
+       hoặc ngay lập tức khi bấm nút "🔄 Cập nhật", không cần cài lại `.zip`!
+     + **Lớp 2 (Nền `background.js` trên `v2.2.0`/`v2.3.0`)**: Kiểm tra định kỳ mỗi **1 phút** qua
+       `raw.githubusercontent.com` (không chạm giới hạn API), đồng thời dùng GitHub API phản hồi tức thì 0 giây
+       khi người dùng bấm mở khóa hoặc kiểm tra lại.
+   - Các chế độ điều khiển trong `remote_control.json` tại `https://github.com/NguyenLuan213/extensions_doitrangthaimay`:
      + **Khóa toàn bộ ngay lập tức**: sửa `"locked": true` (và tùy chỉnh `"message"` lý do hiển thị) -> mọi máy đang chạy
        lập tức dừng, xóa phiên đăng nhập khỏi bộ nhớ, hiện nhãn đỏ `LOCK` và chặn nhập lại mã khóa cho đến khi mở lại.
      + **Đá phiên (bắt nhập lại mã khóa)**: tăng `"sessionEpoch"` (ví dụ `1 -> 2`) trong khi giữ `"locked": false`.
@@ -27,7 +34,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "L
      + Cách A (Trên điện thoại / trình duyệt bất kỳ): Mở trực tiếp `remote_control.json` trên GitHub -> bấm biểu tượng bút chì (Edit) -> Commit changes.
      + Cách B (1-click trên máy tính Quản trị viên): Chạy file `KHOA_TU_XA.bat` (nằm ở thư mục gốc `moimoi\`, KHÔNG chép cho máy khác) để mở menu Khóa / Mở khóa / Đá phiên / Khóa theo Mã máy / Hẹn ngày hết hạn và tự động `git push`.
 
-3. CẢI TIẾN NỔI BẬT Ở PHIÊN BẢN v2.1.0 – v2.2.0 (XÓA SẠCH DÒNG BỊ SÓT):
+3. CẢI TIẾN NỔI BẬT Ở PHIÊN BẢN v2.1.0 – v2.3.0 (XÓA SẠCH DÒNG BỊ SÓT):
    - Khép kín hoàn toàn khoảng trống thời lượng 2 phút lẻ & 5 phút lẻ (không còn sót dòng):
      + Quy tắc 1 (Q1): mặc định `1–179 giây` (0p01s – 2p59s, dưới 3 phút) -> tự động chuyển sang "停機 dừng máy".
      + Quy tắc 2 (Q2): mặc định `180–359 giây` (3p00s – 5p59s) -> tự động chuyển sang "調機 chỉnh máy".
@@ -45,7 +52,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "L
      KÝ XÁC THỰC bằng `HMAC-SHA256` từ chính khóa bí mật riêng của bạn (nếu bị chỉnh sửa trái phép
      hoặc sai chữ ký HMAC, tiện ích lập tức từ chối và giữ nguyên bản an toàn hiện tại).
    - Tiện ích tự động kiểm tra & nạp nóng bản mới mỗi 3 phút (và ngay khi mở popup) hoặc bất cứ lúc nào
-     bạn bấm nút "🔄 Cập nhật" trên thanh "Git Auto: v2.2.0" trong popup.
+     bạn bấm nút "🔄 Cập nhật" trên thanh "Git Auto: v2.3.0" trong popup.
    - CẤU HÌNH QUYỀN TRUY CẬP KHO GITHUB:
      + Cách 1 (Khuyên dùng, tiện nhất): Chuyển kho GitHub sang chế độ **Public** (toàn bộ mã & gói OTA
        đều đã được mã hóa/làm rối, KHÔNG chứa khóa bí mật bản rõ). Tiện ích tự tải bản mới không cần token.
@@ -58,7 +65,7 @@ HƯỚNG DẪN CÀI ĐẶT, MỞ KHÓA, KHÓA TỪ XA & TỰ CẬP NHẬT GIT "L
      "đang chờ trang MES đăng nhập/sẵn sàng...".
    - Tự động phục hồi cầu nối trang MES (tự nạp lại engine MAIN world nếu bị mất kết nối hoặc trên Chrome đời cũ).
    - Khung **"Nhật ký chạy trực tiếp"** (kèm mốc giờ `[HH:mm:ss]` và nút "Xóa log") ngay trên popup:
-     hiển thị tức thì từng bước bấm chạy, phiên bản engine đang chạy (`v2.2.0`), chế độ kết nối (`VUE` / `HTTP_FALLBACK`),
+     hiển thị tức thì từng bước bấm chạy, phiên bản engine đang chạy (`v2.3.0`), chế độ kết nối (`VUE` / `HTTP_FALLBACK`),
      thông báo nạp nóng bản Git mới, thông báo khóa từ xa, từng máy có cập nhật mới và tiến độ quét.
    - Nhóm nút ấn thủ công nổi bật ngay trên popup (hoạt động độc lập ngay cả khi công tắc tự động đang OFF):
      + "⚡ CHẠY THỦ CÔNG NGAY (Tất cả 84 máy)": quét & cập nhật ngay toàn bộ 84 máy ở tất cả các phòng.
